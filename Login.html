@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Auth - Wisata Madiun</title>
+</head>
+<body class="bg-orange-50 flex items-center justify-center min-h-screen p-4">
+    
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border-t-8 border-orange-600">
+        
+        <div id="registerSection">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold text-orange-900">Daftar Akun</h1>
+                <p class="text-stone-500 text-sm">Buat akun untuk melapor</p>
+            </div>
+            <form onsubmit="handleRegister(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700">Username</label>
+                    <input type="text" id="regUser" class="w-full px-4 py-2 bg-orange-50 border border-orange-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-500" placeholder="Username baru" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700">Password</label>
+                    <input type="password" id="regPass" class="w-full px-4 py-2 bg-orange-50 border border-orange-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="w-full bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg transition shadow-md">Daftar & Masuk</button>
+            </form>
+            <p class="mt-4 text-center text-sm text-stone-600">
+                Sudah punya akun? <button onclick="toggleAuth()" class="text-orange-600 font-bold hover:underline">Login di sini</button>
+            </p>
+        </div>
+
+        <div id="loginSection" class="hidden">
+            <div class="text-center mb-8">
+                <h1 class="text-2xl font-bold text-orange-900">Login</h1>
+                <p class="text-stone-500 text-sm">Masuk ke sistem laporan</p>
+            </div>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700">Username</label>
+                    <input type="text" id="loginUser" class="w-full px-4 py-2 bg-orange-50 border border-orange-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-500" placeholder="Username Anda" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-stone-700">Password</label>
+                    <input type="password" id="loginPass" class="w-full px-4 py-2 bg-orange-50 border border-orange-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-500" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-lg transition shadow-md">Masuk Sekarang</button>
+            </form>
+            <p class="mt-4 text-center text-sm text-stone-600">
+                Belum punya akun? <button onclick="toggleAuth()" class="text-orange-600 font-bold hover:underline">Daftar di sini</button>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function toggleAuth() {
+            document.getElementById('registerSection').classList.toggle('hidden');
+            document.getElementById('loginSection').classList.toggle('hidden');
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const user = document.getElementById('regUser').value;
+            const pass = document.getElementById('regPass').value;
+            localStorage.setItem('registeredUser', JSON.stringify({ username: user, password: pass }));
+            localStorage.setItem('isLoggedIn', 'true');
+            localStorage.setItem('currentUser', user);
+            alert('Registrasi Berhasil!');
+            window.location.href = 'Home.html';
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const user = document.getElementById('loginUser').value;
+            const pass = document.getElementById('loginPass').value;
+            const storedData = JSON.parse(localStorage.getItem('registeredUser'));
+
+            if (storedData && storedData.username === user && storedData.password === pass) {
+                localStorage.setItem('isLoggedIn', 'true');
+                localStorage.setItem('currentUser', user);
+                window.location.href = 'Home.html';
+            } else {
+                alert('Username atau Password salah!');
+            }
+        }
+    </script>
+</body>
+</html>
